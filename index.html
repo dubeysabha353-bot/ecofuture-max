@@ -1,0 +1,1122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#061510">
+<title>EcoFuture 3.0 MAX | A Better Planet</title>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap');
+
+:root{
+  --bg:#061510;
+  --panel:#0c2119;
+  --green:#28e68b;
+  --mint:#a5ffd0;
+  --white:#f1fff7;
+  --muted:#a5bdb0;
+  --line:rgba(255,255,255,.1);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--white);
+  font-family:'Inter',sans-serif;
+  overflow-x:hidden;
+}
+
+a{
+  color:inherit;
+  text-decoration:none;
+}
+
+button,input{
+  font:inherit;
+}
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:17px 7%;
+  background:rgba(4,18,12,.88);
+  backdrop-filter:blur(18px);
+  border-bottom:1px solid var(--line);
+}
+
+.logo{
+  font-size:23px;
+  font-weight:900;
+  letter-spacing:-1px;
+}
+
+.logo span{
+  color:var(--green);
+}
+
+.nav-links{
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+
+.nav-links a{
+  font-size:13px;
+  color:#c1d5c9;
+  transition:.3s;
+}
+
+.nav-links a:hover{
+  color:var(--green);
+}
+
+.nav-btn{
+  background:var(--green);
+  color:#062015;
+  padding:11px 18px;
+  border-radius:30px;
+  font-weight:800;
+  font-size:12px;
+}
+
+.hero{
+  min-height:88vh;
+  position:relative;
+  display:flex;
+  align-items:center;
+  padding:90px 8%;
+  background:
+  linear-gradient(90deg,rgba(2,15,10,.96),rgba(2,15,10,.45),rgba(2,15,10,.12)),
+  url('https://images.unsplash.com/photo-1614730321146-b6fa6a46bcb4?auto=format&fit=crop&w=2000&q=90');
+  background-size:cover;
+  background-position:center;
+}
+
+.hero-content{
+  max-width:760px;
+  position:relative;
+  z-index:2;
+}
+
+.eyebrow{
+  display:inline-block;
+  color:var(--green);
+  border:1px solid rgba(40,230,139,.4);
+  background:rgba(40,230,139,.08);
+  padding:9px 15px;
+  border-radius:30px;
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+  margin-bottom:25px;
+}
+
+.hero h1{
+  font-size:clamp(45px,8vw,90px);
+  line-height:1.03;
+  letter-spacing:-5px;
+  font-weight:900;
+}
+
+.hero h1 span{
+  color:var(--green);
+  text-shadow:0 0 35px rgba(40,230,139,.35);
+}
+
+.hero p{
+  color:#d0e1d6;
+  font-size:16px;
+  line-height:1.8;
+  max-width:590px;
+  margin:25px 0 30px;
+}
+
+.hero-actions{
+  display:flex;
+  gap:14px;
+  flex-wrap:wrap;
+}
+
+.primary-btn,.secondary-btn{
+  padding:15px 23px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:800;
+  display:inline-block;
+  transition:.3s;
+}
+
+.primary-btn{
+  background:var(--green);
+  color:#062015;
+}
+
+.secondary-btn{
+  border:1px solid rgba(255,255,255,.35);
+  color:white;
+}
+
+.primary-btn:hover,.secondary-btn:hover{
+  transform:translateY(-4px);
+}
+
+.section{
+  padding:85px 7%;
+}
+
+.section-heading{
+  text-align:center;
+  max-width:750px;
+  margin:0 auto 45px;
+}
+
+.section-heading small{
+  color:var(--green);
+  letter-spacing:3px;
+  font-size:11px;
+  font-weight:800;
+}
+
+.section-heading h2{
+  font-size:clamp(30px,5vw,48px);
+  margin:15px 0;
+  letter-spacing:-2px;
+}
+
+.section-heading p{
+  color:var(--muted);
+  line-height:1.8;
+  font-size:14px;
+}
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:17px;
+}
+
+.stat-card{
+  background:linear-gradient(145deg,#102c20,#091b14);
+  border:1px solid var(--line);
+  border-radius:20px;
+  padding:25px;
+  transition:.3s;
+}
+
+.stat-card:hover{
+  transform:translateY(-7px);
+  border-color:var(--green);
+}
+
+.stat-card .icon{
+  font-size:27px;
+  margin-bottom:17px;
+}
+
+.stat-card h3{
+  font-size:27px;
+  color:var(--green);
+  margin-bottom:8px;
+}
+
+.stat-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.6;
+}
+
+.notice{
+  text-align:center;
+  color:#9fb9aa;
+  font-size:11px;
+  margin-top:20px;
+}
+
+.glass{
+  background:rgba(255,255,255,.045);
+  border:1px solid var(--line);
+  backdrop-filter:blur(15px);
+  border-radius:22px;
+}
+
+@media(max-width:850px){
+  .nav-links{
+    display:none;
+  }
+  .dashboard{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:480px){
+  .navbar{
+    padding:16px 5%;
+  }
+  .hero{
+    padding:80px 6%;
+    min-height:80vh;
+  }
+  .hero h1{
+    letter-spacing:-2px;
+  }
+  .dashboard{
+    grid-template-columns:1fr 1fr;
+    gap:10px;
+  }
+  .stat-card{
+    padding:17px;
+  }
+  .section{
+    padding:65px 5%;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<header class="navbar">
+  <a href="#home" class="logo">ECO<span>FUTURE</span> 🌍</a>
+
+  <nav class="nav-links">
+    <a href="#home">Home</a>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#explore">Explore</a>
+    <a href="#continents">Continents</a>
+    <a href="#tools">Tools</a>
+  </nav>
+
+  <a href="#explore" class="nav-btn">EXPLORE PLANET ↗</a>
+</header>
+
+<main>
+
+<section class="hero" id="home">
+  <div class="hero-content">
+    <div class="eyebrow">THE FUTURE OF OUR PLANET</div>
+
+    <h1>
+      One Planet.<br>
+      One Future.<br>
+      <span>Our Responsibility.</span>
+    </h1>
+
+    <p>
+      Discover our living planet. Explore Earth's ecosystems,
+      understand environmental challenges and become part
+      of the movement creating a cleaner, greener future.
+    </p>
+
+    <div class="hero-actions">
+      <a href="#explore" class="primary-btn">EXPLORE THE EARTH ↗</a>
+      <a href="#dashboard" class="secondary-btn">VIEW DASHBOARD</a>
+    </div>
+  </div>
+</section>
+
+<section class="section" id="dashboard">
+  <div class="section-heading">
+    <small>PLANET OVERVIEW</small>
+    <h2>Understand Our Living Earth</h2>
+    <p>
+      Explore important environmental themes and learn
+      how natural systems keep our planet alive.
+    </p>
+  </div>
+
+  <div class="dashboard">
+    <div class="stat-card">
+      <div class="icon">🌡️</div>
+      <h3>Climate</h3>
+      <p>Explore global warming, changing temperatures and climate science.</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">🌊</div>
+      <h3>Oceans</h3>
+      <p>Discover marine ecosystems, ocean health and conservation.</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">🌳</div>
+      <h3>Forests</h3>
+      <p>Understand forests, deforestation and biodiversity.</p>
+    </div>
+
+    <div class="stat-card">
+      <div class="icon">🦋</div>
+      <h3>Biodiversity</h3>
+      <p>Discover wildlife, endangered species and natural habitats.</p>
+    </div>
+  </div>
+
+  <p class="notice">
+    Educational overview — these cards are not live environmental readings.
+  </p>
+</section>
+
+<!-- PART 2 CONTINUES BELOW -->
+  <section class="section" id="explore">
+  <div class="section-heading">
+    <small>EXPLORE OUR PLANET</small>
+    <h2>Discover Earth's Ecosystems</h2>
+    <p>From magnificent mountains to deep oceans, explore the natural world and the challenges it faces.</p>
+  </div>
+
+  <div class="explore-grid">
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1448375240586-882707db888b?auto=format&fit=crop&w=900&q=85" alt="Green forest">
+      <div class="eco-info">
+        <span>🌳 FORESTS</span>
+        <h3>The lungs of our planet</h3>
+        <p>Learn about forest ecosystems, deforestation, restoration and the importance of protecting trees.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1518837695005-2083093ee35b?auto=format&fit=crop&w=900&q=85" alt="Ocean waves">
+      <div class="eco-info">
+        <span>🌊 OCEANS</span>
+        <h3>Life beneath the waves</h3>
+        <p>Explore marine biodiversity, coral reefs, ocean pollution and conservation.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?auto=format&fit=crop&w=900&q=85" alt="Snowy mountains">
+      <div class="eco-info">
+        <span>🏔️ MOUNTAINS</span>
+        <h3>Guardians of nature</h3>
+        <p>Discover mountain ecosystems, glaciers, freshwater sources and climate impacts.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1472396961693-142e6e269027?auto=format&fit=crop&w=900&q=85" alt="Wild deer">
+      <div class="eco-info">
+        <span>🦌 WILDLIFE</span>
+        <h3>Protect every living species</h3>
+        <p>Understand habitats, endangered species, wildlife protection and biodiversity.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1433086966358-54859d0ed716?auto=format&fit=crop&w=900&q=85" alt="Waterfall">
+      <div class="eco-info">
+        <span>💧 FRESHWATER</span>
+        <h3>Every drop matters</h3>
+        <p>Explore rivers, lakes, waterfalls, water scarcity and freshwater conservation.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=900&q=85" alt="Solar panels">
+      <div class="eco-info">
+        <span>☀️ RENEWABLE ENERGY</span>
+        <h3>Power a cleaner future</h3>
+        <p>Learn about solar, wind, hydropower and other renewable energy solutions.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1532601224476-15c79f2f7a51?auto=format&fit=crop&w=900&q=85" alt="Wind turbines">
+      <div class="eco-info">
+        <span>🌬️ WIND ENERGY</span>
+        <h3>Harness the power of wind</h3>
+        <p>Discover wind energy technology and its role in reducing fossil fuel use.</p>
+      </div>
+    </article>
+
+    <article class="eco-card">
+      <img src="https://images.unsplash.com/photo-1535338454770-8be927b5a00b?auto=format&fit=crop&w=900&q=85" alt="Glacier landscape">
+      <div class="eco-info">
+        <span>🧊 GLACIERS</span>
+        <h3>Frozen worlds</h3>
+        <p>Understand glaciers, polar environments, melting ice and rising sea levels.</p>
+      </div>
+    </article>
+  </div>
+</section>
+
+<section class="section continents" id="continents">
+  <div class="section-heading">
+    <small>THE SEVEN CONTINENTS</small>
+    <h2>One Earth, Seven Continents</h2>
+    <p>Explore the different environmental systems, ecosystems and conservation challenges across our continents.</p>
+  </div>
+
+  <div class="continent-grid">
+    <a class="continent-card" href="https://www.unep.org/regions/africa" target="_blank">
+      <span>🌍</span><h3>Africa</h3>
+      <p>Forests, deserts, wildlife and freshwater conservation.</p>
+      <b>EXPLORE AFRICA ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.unep.org/regions/asia-and-pacific" target="_blank">
+      <span>🌏</span><h3>Asia</h3>
+      <p>Monsoons, mountains, biodiversity and urban pollution.</p>
+      <b>EXPLORE ASIA ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.unep.org/regions/europe" target="_blank">
+      <span>🌲</span><h3>Europe</h3>
+      <p>Forests, clean energy and environmental protection.</p>
+      <b>EXPLORE EUROPE ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.unep.org/regions/north-america" target="_blank">
+      <span>🏞️</span><h3>North America</h3>
+      <p>Great lakes, forests, wildlife and climate challenges.</p>
+      <b>EXPLORE NORTH AMERICA ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.unep.org/regions/latin-america-and-caribbean" target="_blank">
+      <span>🌿</span><h3>South America</h3>
+      <p>Amazon rainforest, wetlands and exceptional biodiversity.</p>
+      <b>EXPLORE SOUTH AMERICA ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.antarctica.gov.au/" target="_blank">
+      <span>🧊</span><h3>Antarctica</h3>
+      <p>Polar ice, research, ocean systems and climate science.</p>
+      <b>EXPLORE ANTARCTICA ↗</b>
+    </a>
+
+    <a class="continent-card" href="https://www.unep.org/regions/west-asia" target="_blank">
+      <span>🌅</span><h3>Australia & Oceania</h3>
+      <p>Coral reefs, island ecosystems and unique wildlife.</p>
+      <b>EXPLORE OCEANIA ↗</b>
+    </a>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-heading">
+    <small>ENVIRONMENTAL CHALLENGES</small>
+    <h2>Our Planet Needs Action</h2>
+    <p>Understand the major environmental problems and discover why protecting nature matters.</p>
+  </div>
+
+  <div class="challenge-grid">
+    <div class="challenge-card">
+      <div>🌡️</div>
+      <h3>Climate Change</h3>
+      <p>Changing climate patterns affect ecosystems, communities and the natural world.</p>
+    </div>
+
+    <div class="challenge-card">
+      <div>🏭</div>
+      <h3>Air Pollution</h3>
+      <p>Pollutants from different sources can affect human health and the environment.</p>
+    </div>
+
+    <div class="challenge-card">
+      <div>🗑️</div>
+      <h3>Plastic Pollution</h3>
+      <p>Plastic waste threatens rivers, oceans, wildlife and natural habitats.</p>
+    </div>
+
+    <div class="challenge-card">
+      <div>🌲</div>
+      <h3>Deforestation</h3>
+      <p>Forest loss can damage habitats, biodiversity and important natural systems.</p>
+    </div>
+  </div>
+</section>
+
+<style>
+.explore-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:18px;
+}
+
+.eco-card{
+  background:#0c2119;
+  border:1px solid var(--line);
+  border-radius:20px;
+  overflow:hidden;
+  transition:.35s;
+}
+
+.eco-card:hover{
+  transform:translateY(-8px);
+  border-color:var(--green);
+  box-shadow:0 15px 35px rgba(40,230,139,.12);
+}
+
+.eco-card img{
+  width:100%;
+  height:190px;
+  object-fit:cover;
+  display:block;
+  transition:.5s;
+}
+
+.eco-card:hover img{
+  transform:scale(1.06);
+}
+
+.eco-info{
+  padding:20px;
+}
+
+.eco-info span{
+  color:var(--green);
+  font-size:10px;
+  font-weight:800;
+  letter-spacing:1px;
+}
+
+.eco-info h3{
+  font-size:17px;
+  margin:12px 0;
+}
+
+.eco-info p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+.continents{
+  background:linear-gradient(180deg,#061510,#0a2016);
+}
+
+.continent-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.continent-card{
+  background:rgba(255,255,255,.04);
+  border:1px solid var(--line);
+  padding:25px;
+  border-radius:20px;
+  transition:.3s;
+}
+
+.continent-card:hover{
+  border-color:var(--green);
+  background:rgba(40,230,139,.07);
+  transform:translateY(-5px);
+}
+
+.continent-card span{
+  font-size:30px;
+}
+
+.continent-card h3{
+  margin:15px 0 9px;
+}
+
+.continent-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+  min-height:60px;
+}
+
+.continent-card b{
+  color:var(--green);
+  font-size:10px;
+  display:block;
+  margin-top:18px;
+}
+
+.challenge-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+
+.challenge-card{
+  padding:25px;
+  border:1px solid var(--line);
+  border-radius:20px;
+  background:#0c2119;
+}
+
+.challenge-card div{
+  font-size:30px;
+  margin-bottom:15px;
+}
+
+.challenge-card h3{
+  margin-bottom:10px;
+}
+
+.challenge-card p{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+@media(max-width:900px){
+  .explore-grid,.continent-grid,.challenge-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+}
+
+@media(max-width:500px){
+  .explore-grid,.continent-grid,.challenge-grid{
+    grid-template-columns:1fr;
+  }
+}
+</style>
+<section class="section" id="tools">
+  <div class="section-heading">
+    <small>SMART SUSTAINABILITY TOOLS</small>
+    <h2>Technology for a Better Planet</h2>
+    <p>Explore interactive tools designed to make environmental learning easier.</p>
+  </div>
+
+  <div class="tools-grid">
+    <div class="tool-card">
+      <div class="tool-icon">🌍</div>
+      <h3>Environmental Search</h3>
+      <p>Search environmental topics across EcoFuture.</p>
+      <input id="ecoSearch" type="text" placeholder="Search climate, oceans, forests...">
+      <button class="tool-button" onclick="searchEco()">SEARCH TOPICS</button>
+      <div id="searchResults"></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">💧</div>
+      <h3>Water Usage Calculator</h3>
+      <p>Calculate an illustrative daily water-use estimate.</p>
+      <label>Daily water use in litres</label>
+      <input id="waterInput" type="number" min="0" placeholder="Example: 100">
+      <button class="tool-button" onclick="calculateWater()">CALCULATE</button>
+      <div id="waterResult" class="tool-result"></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🌱</div>
+      <h3>Green Action Planner</h3>
+      <p>Choose simple actions that support a sustainable lifestyle.</p>
+      <label><input type="checkbox" class="greenAction"> Save electricity</label>
+      <label><input type="checkbox" class="greenAction"> Avoid unnecessary plastic</label>
+      <label><input type="checkbox" class="greenAction"> Save water</label>
+      <label><input type="checkbox" class="greenAction"> Use public transport when possible</label>
+      <button class="tool-button" onclick="countActions()">MY GREEN ACTIONS</button>
+      <div id="actionResult" class="tool-result"></div>
+    </div>
+
+    <div class="tool-card">
+      <div class="tool-icon">🤖</div>
+      <h3>AI Environmental Assistant</h3>
+      <p>Try our educational assistant demo. Real AI integration can be added later.</p>
+      <input id="aiQuestion" type="text" placeholder="Ask about the environment...">
+      <button class="tool-button" onclick="askEcoAI()">ASK ASSISTANT</button>
+      <div id="aiAnswer" class="tool-result"></div>
+    </div>
+  </div>
+</section>
+
+<section class="section map-section" id="map">
+  <div class="section-heading">
+    <small>OUR PLANET FROM ABOVE</small>
+    <h2>Explore the World Map</h2>
+    <p>Discover the geography of our planet and explore environmental information by country.</p>
+  </div>
+
+  <div class="map-panel">
+    <div class="map-description">
+      <h3>🌐 Interactive Global Map</h3>
+      <p>Select a country on the map to open its environmental information page.</p>
+    </div>
+
+    <div id="worldMap"></div>
+
+    <p class="map-note">
+      Map requires an internet connection. Country information links open external resources.
+    </p>
+  </div>
+</section>
+
+<section class="section resources" id="resources">
+  <div class="section-heading">
+    <small>LEARN FROM TRUSTED SOURCES</small>
+    <h2>Knowledge Creates Change</h2>
+    <p>Explore environmental science, research and conservation through trusted organisations.</p>
+  </div>
+
+  <div class="resource-grid">
+    <a href="https://www.unep.org/" target="_blank">🌍 United Nations Environment Programme ↗</a>
+    <a href="https://www.ipcc.ch/" target="_blank">🌡️ IPCC Climate Science ↗</a>
+    <a href="https://climate.nasa.gov/" target="_blank">🚀 NASA Climate Change ↗</a>
+    <a href="https://www.noaa.gov/" target="_blank">🌊 NOAA ↗</a>
+    <a href="https://www.worldwildlife.org/" target="_blank">🐼 World Wildlife Fund ↗</a>
+    <a href="https://www.iucn.org/" target="_blank">🦋 IUCN ↗</a>
+    <a href="https://www.fao.org/" target="_blank">🌳 FAO ↗</a>
+    <a href="https://www.irena.org/" target="_blank">☀️ IRENA ↗</a>
+  </div>
+</section>
+
+<section class="section join-section">
+  <div class="join-box">
+    <span>🌱 THE FUTURE STARTS WITH US</span>
+    <h2>Protect Nature.<br>Inspire Change.</h2>
+    <p>Every informed decision and every positive action can help build a more sustainable future.</p>
+    <a href="#home" class="primary-btn">BACK TO THE TOP ↑</a>
+  </div>
+</section>
+
+</main>
+
+<footer class="footer">
+  <a href="#home" class="logo">ECO<span>FUTURE</span> 🌍</a>
+  <p>Building awareness. Inspiring action. Protecting our planet.</p>
+  <div class="footer-links">
+    <a href="#home">Home</a>
+    <a href="#explore">Explore</a>
+    <a href="#continents">Continents</a>
+    <a href="#tools">Tools</a>
+    <a href="#resources">Resources</a>
+  </div>
+  <p class="copyright">© 2026 EcoFuture 3.0 MAX. An environmental education project.</p>
+</footer>
+
+<style>
+.tools-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:20px;
+}
+
+.tool-card{
+  padding:28px;
+  border:1px solid var(--line);
+  background:linear-gradient(145deg,#10291e,#091a13);
+  border-radius:22px;
+}
+
+.tool-icon{
+  font-size:35px;
+  margin-bottom:18px;
+}
+
+.tool-card h3{
+  font-size:20px;
+  margin-bottom:10px;
+}
+
+.tool-card p{
+  color:var(--muted);
+  font-size:13px;
+  line-height:1.7;
+  margin-bottom:18px;
+}
+
+.tool-card input:not([type=checkbox]){
+  width:100%;
+  padding:13px;
+  margin:10px 0;
+  border-radius:10px;
+  background:#07170f;
+  color:white;
+  border:1px solid var(--line);
+  outline:none;
+}
+
+.tool-card input:focus{
+  border-color:var(--green);
+}
+
+.tool-card label{
+  display:block;
+  color:#d1e5d8;
+  font-size:13px;
+  margin:12px 0;
+}
+
+.tool-button{
+  background:var(--green);
+  color:#052015;
+  border:0;
+  padding:12px 18px;
+  border-radius:25px;
+  font-weight:800;
+  font-size:11px;
+  cursor:pointer;
+  margin-top:10px;
+}
+
+.tool-result{
+  color:var(--mint);
+  font-size:13px;
+  line-height:1.7;
+  margin-top:15px;
+  overflow-wrap:anywhere;
+}
+
+.map-panel{
+  background:#0c2119;
+  border:1px solid var(--line);
+  padding:22px;
+  border-radius:22px;
+}
+
+.map-description h3{
+  margin-bottom:10px;
+}
+
+.map-description p,.map-note{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+
+#worldMap{
+  height:430px;
+  width:100%;
+  margin:20px 0;
+  border-radius:15px;
+  overflow:hidden;
+  background:#102c20;
+}
+
+.resource-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:13px;
+}
+
+.resource-grid a{
+  padding:18px;
+  border-radius:14px;
+  background:#10271c;
+  border:1px solid var(--line);
+  font-size:13px;
+  transition:.3s;
+}
+
+.resource-grid a:hover{
+  border-color:var(--green);
+  color:var(--green);
+  transform:translateY(-3px);
+}
+
+.join-section{
+  padding-top:35px;
+}
+
+.join-box{
+  padding:65px 25px;
+  text-align:center;
+  border-radius:28px;
+  border:1px solid rgba(40,230,139,.25);
+  background:
+  linear-gradient(rgba(4,20,12,.82),rgba(4,20,12,.92)),
+  url('https://images.unsplash.com/photo-1470071459604-3b5ec3a7fe05?auto=format&fit=crop&w=1500&q=85') center/cover;
+}
+
+.join-box span{
+  color:var(--green);
+  font-size:11px;
+  letter-spacing:2px;
+  font-weight:800;
+}
+
+.join-box h2{
+  font-size:clamp(38px,6vw,65px);
+  margin:20px 0;
+}
+
+.join-box p{
+  color:#d0e1d6;
+  max-width:550px;
+  margin:0 auto 25px;
+  line-height:1.8;
+  font-size:14px;
+}
+
+.footer{
+  text-align:center;
+  padding:45px 6%;
+  background:#030d08;
+  border-top:1px solid var(--line);
+}
+
+.footer p{
+  color:var(--muted);
+  font-size:12px;
+  margin:15px 0;
+}
+
+.footer-links{
+  display:flex;
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:22px;
+  margin:25px 0;
+}
+
+.footer-links a{
+  color:#b6d1c0;
+  font-size:12px;
+}
+
+.footer-links a:hover{
+  color:var(--green);
+}
+
+.copyright{
+  border-top:1px solid var(--line);
+  padding-top:20px;
+}
+
+@media(max-width:650px){
+  .tools-grid,.resource-grid{
+    grid-template-columns:1fr;
+  }
+  #worldMap{
+    height:330px;
+  }
+}
+</style>
+
+<link
+  rel="stylesheet"
+  href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+/>
+
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<script>
+function searchEco(){
+  const query=document.getElementById("ecoSearch").value.trim().toLowerCase();
+  const result=document.getElementById("searchResults");
+
+  const topics=[
+    ["Climate Change","Climate, global warming and changing weather patterns.","climate"],
+    ["Oceans","Marine ecosystems and ocean conservation.","ocean"],
+    ["Forests","Trees, deforestation and forest restoration.","forest"],
+    ["Wildlife","Species, habitats and biodiversity.","wildlife"],
+    ["Glaciers","Ice, polar environments and climate science.","glacier"],
+    ["Pollution","Air, water and plastic pollution.","pollution"],
+    ["Renewable Energy","Solar, wind and clean energy.","energy"],
+    ["Water Conservation","Rivers, lakes and freshwater.","water"]
+  ];
+
+  if(!query){
+    result.textContent="Please enter a topic to search.";
+    return;
+  }
+
+  const matches=topics.filter(item=>
+    (item[0]+" "+item[1]+" "+item[2]).toLowerCase().includes(query)
+  );
+
+  result.innerHTML=matches.length
+    ? matches.map(item=>"<p><strong>"+item[0]+"</strong><br>"+item[1]+"</p>").join("")
+    : "No matching topic found. Try another keyword.";
+}
+
+function calculateWater(){
+  const amount=Number(document.getElementById("waterInput").value);
+  const output=document.getElementById("waterResult");
+
+  if(!Number.isFinite(amount)||amount<0||document.getElementById("waterInput").value===""){
+    output.textContent="Please enter a valid non-negative number.";
+    return;
+  }
+
+  output.textContent=
+    "Estimated daily input: "+amount.toLocaleString()+" litres. "+
+    "Weekly estimate: "+(amount*7).toLocaleString()+" litres. "+
+    "This is only arithmetic based on your entered figure, not a water-use assessment.";
+}
+
+function countActions(){
+  const count=document.querySelectorAll(".greenAction:checked").length;
+  document.getElementById("actionResult").textContent=
+    "You selected "+count+" out of 4 positive actions. Every responsible choice counts!";
+}
+
+function askEcoAI(){
+  const question=document.getElementById("aiQuestion").value.trim().toLowerCase();
+  const output=document.getElementById("aiAnswer");
+
+  if(!question){
+    output.textContent="Please enter a question first.";
+    return;
+  }
+
+  let answer="Explore our environmental resources to learn more about this topic.";
+
+  if(question.includes("climate")||question.includes("warming")){
+    answer="Climate change refers to long-term changes in Earth's temperatures and weather patterns. Human activities, especially burning fossil fuels, are a major cause of recent global warming.";
+  }else if(question.includes("ocean")||question.includes("sea")){
+    answer="Oceans regulate Earth's climate, support biodiversity and provide food and livelihoods. Pollution, warming and habitat damage threaten marine ecosystems.";
+  }else if(question.includes("forest")||question.includes("tree")){
+    answer="Forests store carbon, support wildlife, protect soils and help regulate the water cycle. Forest conservation and restoration are important environmental solutions.";
+  }else if(question.includes("pollution")||question.includes("plastic")){
+    answer="Pollution affects air, water, soil and living organisms. Reducing waste, improving waste management and preventing pollution at its source can help.";
+  }else if(question.includes("water")){
+    answer="Freshwater is essential for people and ecosystems. Protect rivers, reduce unnecessary water waste and prevent contamination.";
+  }else if(question.includes("energy")||question.includes("solar")||question.includes("wind")){
+    answer="Renewable energy sources such as solar and wind can generate electricity with much lower operational greenhouse gas emissions than fossil fuels.";
+  }else if(question.includes("wildlife")||question.includes("animal")){
+    answer="Wildlife conservation protects species and the habitats they depend on. Habitat protection, responsible practices and conservation research all matter.";
+  }
+
+  output.textContent=answer+" (EcoFuture educational assistant demo — not a live AI system.)";
+}
+
+const continentResources={
+  "Asia":"https://www.unep.org/regions/asia-and-pacific",
+  "Africa":"https://www.unep.org/regions/africa",
+  "Europe":"https://www.unep.org/regions/europe",
+  "North America":"https://www.unep.org/regions/north-america",
+  "South America":"https://www.unep.org/regions/latin-america-and-caribbean",
+  "Oceania":"https://www.unep.org/regions/west-asia",
+  "Antarctica":"https://www.antarctica.gov.au/"
+};
+
+if(typeof L!=="undefined"){
+  const map=L.map("worldMap").setView([20,0],2);
+
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png",{
+    attribution:'&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+  }).addTo(map);
+
+  const locations=[
+    ["Asia",34,100],
+    ["Africa",0,20],
+    ["Europe",52,15],
+    ["North America",45,-100],
+    ["South America",-15,-60],
+    ["Oceania",-25,135],
+    ["Antarctica",-80,0]
+  ];
+
+  locations.forEach(place=>{
+    L.marker([place[1],place[2]])
+      .addTo(map)
+      .bindPopup(
+        "<b>"+place[0]+"</b><br><a target='_blank' href='"+continentResources[place[0]]+"'>Explore environmental information ↗</a>"
+      );
+  });
+}else{
+  document.getElementById("worldMap").innerHTML=
+    "<p style='padding:25px;color:#a5ffd0'>The interactive map needs an internet connection and map library.</p>";
+}
+</script>
+  
+</main>
+</body>
+</html>
